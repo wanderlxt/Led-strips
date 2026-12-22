@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAGARI | Cabinet LED</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'neon-blue': '#2F80ED' },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #F8F9FA; -webkit-font-smoothing: antialiased; }
+        .luxury-transition { transition: all 0.4s ease; }
+        .neon-glow:hover {
+            border-color: rgba(47, 128, 237, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 0 20px rgba(47, 128, 237, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-0 md:p-8 font-sans selection:bg-neon-blue selection:text-white text-gray-900">
+
+    <!-- PRIVACY POPUP MODAL -->
+    <div id="privacy-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm hidden transition-opacity duration-300 opacity-0">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 md:p-8 relative transform scale-95 transition-transform duration-300" id="modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <h2 class="font-serif text-2xl italic mb-2">Before you continue</h2>
+            <p class="text-xs text-gray-500 mb-6 leading-relaxed">We need to make sure you are comfortable with how we handle your data before you browse our collection.</p>
+
+            <div class="space-y-4 mb-8">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                    <input type="checkbox" id="check-privacy" class="mt-1 w-4 h-4 text-neon-blue bg-gray-100 border-gray-300 rounded focus:ring-neon-blue focus:ring-2 cursor-pointer">
+                    <span class="text-xs text-gray-600 leading-relaxed">
+                        I have read and agree to the <a href="privacy-policy.html" target="_blank" class="text-neon-blue font-medium underline">Privacy Policy</a>.
+                    </span>
+                </label>
+
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                    <input type="checkbox" id="check-terms" class="mt-1 w-4 h-4 text-neon-blue bg-gray-100 border-gray-300 rounded focus:ring-neon-blue focus:ring-2 cursor-pointer">
+                    <span class="text-xs text-gray-600 leading-relaxed">
+                        I agree to the <a href="#" class="text-neon-blue font-medium underline">Terms of Use</a> and understand this store is for South African delivery only.
+                    </span>
+                </label>
+            </div>
+
+            <button id="accept-btn" disabled onclick="acceptTerms()" class="w-full py-4 bg-gray-300 text-white text-sm uppercase tracking-widest font-bold rounded-lg transition-colors cursor-not-allowed">
+                Accept & Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <main class="w-full max-w-[800px] bg-white md:rounded-[2rem] overflow-hidden shadow-2xl shadow-gray-200 flex flex-col relative z-10 border border-gray-100">
+        
+        <header class="relative p-5 md:p-8 flex flex-col h-[380px] md:h-[450px]">
+            <nav class="flex items-center mb-4 z-20 relative w-full">
+                <a href="index.html" class="flex items-center">
+                    <img src="logo.png" alt="Vagari Logo" class="h-10 md:h-14 w-auto object-contain hover:opacity-80 transition-opacity">
+                </a>
+            </nav>
+
+            <!-- Clickable Hero → scrolls to products -->
+            <a href="#products" class="flex-grow bg-gray-50 rounded-2xl relative flex items-center justify-center overflow-hidden border border-gray-200 group cursor-pointer">
+                <img src="hero.jpg" alt="Automatic Sensor LED Strip Lights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white z-10">
+                    <p class="text-[10px] uppercase tracking-[0.25em] opacity-80 mb-1">Motion-Activated · Rechargeable</p>
+                    <h1 class="font-serif text-2xl md:text-4xl italic">Sensor LED Strip Lights</h1>
+                </div>
+            </a>
+        </header>
+
+        <!-- Products Section -->
+        <section id="products" class="px-4 md:px-8 pb-10 pt-4 flex-grow flex flex-col bg-white">
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 mt-2">
+                
+                <!-- 1. SINGLE UNIT -->
+                <article class="bg-white border border-gray-200 rounded-2xl p-3 md:p-4 flex flex-col justify-between neon-glow cursor-pointer group luxury-transition">
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 font-medium">Single</span>
+                    <div class="overflow-hidden rounded-xl my-2 bg-gray-50 aspect-square">
+                        <img src="single-strip.jpg" alt="Sensor LED Strip" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div>
+                        <h3 class="text-xs md:text-sm font-semibold text-gray-900 group-hover:text-neon-blue transition-colors">Sensor LED Strip</h3>
+                        <p class="text-[11px] text-gray-500 mt-0.5">R 199.00</p>
+                        <a href="checkout.html?item=Single%20Sensor%20LED%20Strip&price=199.00" class="mt-2 w-full py-2 bg-gray-900 text-white text-[10px] uppercase tracking-wider rounded-lg hover:bg-neon-blue transition-colors text-center block font-semibold">Buy Now</a>
+                    </div>
+                </article>
+
+                <!-- 2. 3-PACK BUNDLE -->
+                <article class="bg-white border border-gray-200 rounded-2xl p-3 md:p-4 flex flex-col justify-between neon-glow cursor-pointer group luxury-transition relative">
+                    <div class="absolute top-3 right-3 bg-neon-blue/10 text-neon-blue text-[8px] font-bold uppercase tracking-wider px-2 py-1 rounded-full z-10">
+                        Most Popular
+                    </div>
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 font-medium">3-Pack</span>
+                    <div class="overflow-hidden rounded-xl my-2 bg-gray-50 aspect-square">
+                        <img src="pack-3.jpg" alt="Sensor LED 3-Pack" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div>
+                        <h3 class="text-xs md:text-sm font-semibold text-gray-900 group-hover:text-neon-blue transition-colors">Sensor LED 3-Pack</h3>
+                        <div class="flex items-center space-x-1.5 mt-0.5">
+                            <p class="text-[11px] text-gray-500">R 549.00</p>
+                            <p class="text-[10px] text-gray-400 line-through">R 597.00</p>
+                        </div>
+                        <a href="checkout.html?item=Sensor%20LED%203-Pack&price=549.00" class="mt-2 w-full py-2 bg-gray-900 text-white text-[10px] uppercase tracking-wider rounded-lg hover:bg-neon-blue transition-colors text-center block font-semibold">Buy Now</a>
+                    </div>
+                </article>
+
+                <!-- 3. 5-PACK WHOLE-HOME BUNDLE (spans 2 cols on mobile) -->
+                <article class="col-span-2 md:col-span-1 bg-white border border-gray-200 rounded-2xl p-3 md:p-4 flex flex-col justify-between neon-glow cursor-pointer group luxury-transition relative">
+                    <div class="absolute top-3 right-3 bg-neon-blue/10 text-neon-blue text-[8px] font-bold uppercase tracking-wider px-2 py-1 rounded-full z-10">
+                        Best Value
+                    </div>
+                    <span class="text-[9px] uppercase tracking-widest text-gray-400 font-medium">5-Pack · Whole Home</span>
+                    <div class="overflow-hidden rounded-xl my-2 bg-gray-50 aspect-[16/10] md:aspect-square">
+                        <img src="pack-5.jpg" alt="Sensor LED 5-Pack Whole Home Bundle" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div>
+                        <h3 class="text-xs md:text-sm font-semibold text-gray-900 group-hover:text-neon-blue transition-colors">Sensor LED 5-Pack</h3>
+                        <div class="flex items-center space-x-1.5 mt-0.5">
+                            <p class="text-[11px] text-gray-500">R 849.00</p>
+                            <p class="text-[10px] text-gray-400 line-through">R 995.00</p>
+                        </div>
+                        <a href="checkout.html?item=Sensor%20LED%205-Pack&price=849.00" class="mt-2 w-full py-2 bg-gray-900 text-white text-[10px] uppercase tracking-wider rounded-lg hover:bg-neon-blue transition-colors text-center block font-semibold">Buy Now</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+        
+        <footer class="bg-white pb-6 px-8 flex flex-col md:flex-row justify-center md:justify-between items-center border-t border-gray-100 pt-6 gap-3">
+            <p class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium">
+                &copy; 2026 Vagari. Domestic Shipping Only (SA).
+            </p>
+            <a href="privacy-policy.html" class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium hover:text-neon-blue transition-colors">
+                Privacy Policy
+            </a>
+        </footer>
+    </main>
+
+    <script>
+        const modal = document.getElementById('privacy-modal');
+        const modalContent = document.getElementById('modal-content');
+        const checkPrivacy = document.getElementById('check-privacy');
+        const checkTerms = document.getElementById('check-terms');
+        const acceptBtn = document.getElementById('accept-btn');
+
+        if (!localStorage.getItem('led_privacy_accepted')) {
+            setTimeout(() => {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                }, 50);
+            }, 300);
+        }
+
+        function checkBoxes() {
+            if (checkPrivacy.checked && checkTerms.checked) {
+                acceptBtn.disabled = false;
+                acceptBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+                acceptBtn.classList.add('bg-neon-blue', 'hover:bg-blue-600', 'shadow-lg', 'shadow-blue-500/30');
+            } else {
+                acceptBtn.disabled = true;
+                acceptBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                acceptBtn.classList.remove('bg-neon-blue', 'hover:bg-blue-600', 'shadow-lg', 'shadow-blue-500/30');
+            }
+        }
+
+        checkPrivacy.addEventListener('change', checkBoxes);
+        checkTerms.addEventListener('change', checkBoxes);
+
+        function acceptTerms() {
+            localStorage.setItem('led_privacy_accepted', 'true');
+            closeModal();
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+    </script>
+</body>
+</html>
