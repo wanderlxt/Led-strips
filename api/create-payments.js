@@ -4,6 +4,8 @@ const PRODUCT_PRICES = {
   'Sensor LED 5-Pack': 52000
 };
 
+const SHIPPING_CENTS = 9000;
+
 module.exports = async function handler(req, res) {
   function respond(status, obj) {
     res.statusCode = status;
@@ -27,10 +29,12 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const { item, name, email, phone, address, reference } = body;
 
-    const amount = PRODUCT_PRICES[item];
-    if (!amount) {
+    const subtotal = PRODUCT_PRICES[item];
+    if (!subtotal) {
       return respond(400, { error: 'Invalid product selected', received: item });
     }
+
+    const total = subtotal + SHIPPING_CENTS;
 
     const clientId = process.env.STITCH_CLIENT_ID;
     const clientSecret = process.env.STITCH_CLIENT_SECRET;
@@ -73,7 +77,7 @@ module.exports = async function handler(req, res) {
       : undefined;
 
     const payload = {
-      amount: amount,
+      amount: total,
       merchantReference: merchantReference,
       payerName: payerName
     };
@@ -106,7 +110,7 @@ module.exports = async function handler(req, res) {
       return respond(500, { error: 'No payment link returned', details: linkData });
     }
 
-    // 4. Email you the full order details (address etc.) right away
+    // 4. Email you the full order details right away
     if (process.env.RESEND_API_KEY) {
       try {
         await fetch('https://api.resend.com/emails', {
@@ -123,7 +127,9 @@ module.exports = async function handler(req, res) {
               <h2>New Order Started</h2>
               <p><strong>Reference:</strong> ${merchantReference}</p>
               <p><strong>Item:</strong> ${item}</p>
-              <p><strong>Amount:</strong> R${(amount / 100).toFixed(2)}</p>
+              <p><strong>Subtotal:</strong> R${(subtotal / 100).toFixed(2)}</p>
+              <p><strong>Shipping:</strong> R${(SHIPPING_CENTS / 100).toFixed(2)}</p>
+              <p><strong>Total Charged:</strong> R${(total / 100).toFixed(2)}</p>
               <p><strong>Name:</strong> ${payerName}</p>
               <p><strong>Email:</strong> ${email || '—'}</p>
               <p><strong>Phone:</strong> ${phone || '—'}</p>
