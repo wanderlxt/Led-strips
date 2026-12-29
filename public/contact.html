@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Vagari</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { 'neon-blue': '#2F80ED' },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8F9FA] text-gray-900 font-sans min-h-screen flex items-center justify-center p-0 md:p-8 selection:bg-neon-blue selection:text-white">
+
+    <main class="w-full max-w-[800px] bg-white md:rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col min-h-screen md:min-h-0">
+
+        <!-- HEADER -->
+        <header class="p-6 md:p-8 flex justify-between items-center border-b border-gray-100 bg-gray-50">
+            <a href="index.html" class="flex items-center">
+                <img src="logo.png" alt="Vagari Logo" class="h-8 md:h-10 w-auto object-contain">
+            </a>
+
+            <a href="index.html" class="text-[10px] uppercase tracking-widest text-gray-500 hover:text-neon-blue transition-colors flex items-center space-x-2 group font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3 group-hover:-translate-x-1 transition-transform">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                <span>Return to Store</span>
+            </a>
+        </header>
+
+        <!-- CONTENT -->
+        <section class="p-6 md:p-12 flex-grow">
+
+            <div class="mb-10">
+                <h1 class="font-serif text-3xl md:text-5xl text-gray-900 mb-3 italic">Contact Us</h1>
+                <p class="text-sm text-gray-500 font-light">
+                    Questions about your order, delivery, or our sensor LED strip lights? Send us a message and we’ll get back to you.
+                </p>
+            </div>
+
+            <!-- Direct Email Card -->
+            <div class="bg-gray-50 border border-gray-100 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold mb-1">Email Us Directly</p>
+                    <a href="mailto:vagaricompany@gmail.com" class="text-sm font-medium text-neon-blue hover:underline">
+                        vagaricompany@gmail.com
+                    </a>
+                </div>
+                <p class="text-[11px] text-gray-500">Johannesburg, South Africa</p>
+            </div>
+
+            <!-- Contact Form -->
+            <form id="contact-form" class="space-y-5">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-medium">Full Name</label>
+                        <input type="text" id="contact-name" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-medium">Email Address</label>
+                        <input type="email" id="contact-email" required class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-medium">Order Reference (Optional)</label>
+                    <input type="text" id="contact-reference" placeholder="e.g. VG-48291" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2 font-medium">Message</label>
+                    <textarea id="contact-message" required rows="4" placeholder="How can we help?" class="w-full bg-gray-50 border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-colors resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="contact-submit" class="w-full mt-2 py-4 bg-neon-blue text-white text-sm uppercase tracking-widest font-bold rounded-lg hover:bg-blue-600 transition-colors shadow-lg shadow-blue-500/30">
+                    Send Message
+                </button>
+
+                <p id="contact-status" class="hidden text-center text-xs font-medium mt-3"></p>
+            </form>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-50 pb-6 px-6 md:px-8 flex flex-col md:flex-row justify-between items-center border-t border-gray-100 pt-6 gap-4">
+            <div class="text-center md:text-left">
+                <p class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium">
+                    &copy; 2026 Vagari. Domestic Shipping Only (SA).
+                </p>
+                <p class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium mt-1">
+                    Johannesburg, South Africa
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+                <a href="privacy-policy.html" class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium hover:text-neon-blue transition-colors">Privacy Policy</a>
+                <span class="text-gray-300 text-[9px]">•</span>
+                <a href="terms.html" class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium hover:text-neon-blue transition-colors">Terms of Use</a>
+                <span class="text-gray-300 text-[9px]">•</span>
+                <a href="contact.html" class="text-[9px] text-gray-400 uppercase tracking-[0.2em] font-medium hover:text-neon-blue transition-colors">Contact</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('contact-submit');
+            const status = document.getElementById('contact-status');
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
+
+            const payload = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                reference: document.getElementById('contact-reference').value,
+                message: document.getElementById('contact-message').value
+            };
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    status.textContent = 'Message sent. We’ll be in touch shortly.';
+                    status.className = 'text-center text-xs font-medium mt-3 text-green-600';
+                    status.classList.remove('hidden');
+                    document.getElementById('contact-form').reset();
+                } else {
+                    status.textContent = 'Could not send message. Please email vagaricompany@gmail.com directly.';
+                    status.className = 'text-center text-xs font-medium mt-3 text-red-500';
+                    status.classList.remove('hidden');
+                }
+            } catch (err) {
+                status.textContent = 'Network error. Please email vagaricompany@gmail.com directly.';
+                status.className = 'text-center text-xs font-medium mt-3 text-red-500';
+                status.classList.remove('hidden');
+            }
+
+            btn.textContent = 'Send Message';
+            btn.disabled = false;
+        });
+    </script>
+
+</body>
+</html>
